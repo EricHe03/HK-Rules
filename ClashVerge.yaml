@@ -1,0 +1,104 @@
+dns:
+  enable: true
+  enhanced-mode: fake-ip
+  fake-ip-range: 198.18.0.1/16
+  fake-ip-filter-mode: blacklist
+  fake-ip-filter:
+    - '+.lan'
+    - '+.local'
+    - '+.home.arpa'
+    - 'localhost'
+    - 'time.*.com'
+    - '+.pool.ntp.org'
+    - 'captive.apple.com'
+    - 'www.msftconnecttest.com'
+    - 'dns.msftncsi.com'
+  default-nameserver:
+    - 1.1.1.1
+    - 8.8.8.8
+  nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  proxy-server-nameserver:
+    - https://cloudflare-dns.com/dns-query
+    - https://dns.google/dns-query
+  nameserver-policy:
+    '+.lan': system
+    '+.local': system
+    '+.home.arpa': system
+  proxy-server-nameserver-policy: {}
+  direct-nameserver: []
+  fallback: []
+  respect-rules: false
+
+proxy-groups:
+  - name: HK-Proxy
+    type: select
+    include-all: true
+  - name: HK-TikTok
+    type: select
+    proxies:
+      - HK-Proxy
+    include-all: true
+
+rule-providers:
+  HK-ChatGPTRules:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EricHe03/HK-Rules/main/rules/ChatGPT.list
+    path: ./ruleset/HK-ChatGPT.list
+    interval: 86400
+    proxy: DIRECT
+  HK-ClaudeRules:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EricHe03/HK-Rules/main/rules/Claude.list
+    path: ./ruleset/HK-Claude.list
+    interval: 86400
+    proxy: DIRECT
+  HK-AIStudioRules:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EricHe03/HK-Rules/main/rules/AIStudio.list
+    path: ./ruleset/HK-AIStudio.list
+    interval: 86400
+    proxy: DIRECT
+  HK-NotebookRules:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EricHe03/HK-Rules/main/rules/Notebook.list
+    path: ./ruleset/HK-Notebook.list
+    interval: 86400
+    proxy: DIRECT
+  HK-TikTokRules:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EricHe03/HK-Rules/main/rules/TikTok.list
+    path: ./ruleset/HK-TikTok.list
+    interval: 86400
+    proxy: DIRECT
+  HK-ChatGPTVoiceRules:
+    type: http
+    behavior: classical
+    format: text
+    url: https://raw.githubusercontent.com/EricHe03/HK-Rules/main/rules/ChatGPTVoice.list
+    path: ./ruleset/HK-ChatGPTVoice.list
+    interval: 86400
+    proxy: DIRECT
+
+rules:
+  - RULE-SET,HK-ChatGPTRules,HK-Proxy
+  - RULE-SET,HK-ClaudeRules,HK-Proxy
+  - RULE-SET,HK-AIStudioRules,HK-Proxy
+  - RULE-SET,HK-NotebookRules,HK-Proxy
+  - RULE-SET,HK-TikTokRules,HK-TikTok
+  - RULE-SET,HK-ChatGPTVoiceRules,HK-Proxy,no-resolve
+  - IP-CIDR,160.79.104.0/23,HK-Proxy,no-resolve
+  - IP-CIDR,153.61.224.0/22,HK-Proxy,no-resolve
+  - IP-CIDR6,2607:6bc0::/48,HK-Proxy,no-resolve
+  - MATCH,DIRECT
