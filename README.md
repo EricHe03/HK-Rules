@@ -29,13 +29,13 @@ Gemini 網頁版、Google 登入、Gmail、YouTube、Copilot、Telegram、抖音
 
 ## DNS 與更新
 
-- 兩端使用 Cloudflare 及 Google DoH。Shadowrocket 保留系統 DNS 作後備。Clash 使用 fake-ip，以 1.1.1.1 和 8.8.8.8 解析 DoH 主機名稱，區域網絡名稱交由系統處理。
-- Clash 每 24 小時檢查本庫的清單。Shadowrocket 可在配置內更新規則集。首次使用須能連上 raw.githubusercontent.com，清單未載入時相關流量可能直連。
+- 兩端使用 Cloudflare 及 Google DoH。Shadowrocket 保留系統 DNS 作後備。Clash 啟用 `prefer-h3: true`，並指定各上游的憑證主機名稱，讓核心比較 QUIC 和 TCP 連線。Clash 使用 fake-ip，以 1.1.1.1 和 8.8.8.8 解析 DoH 主機名稱，區域網絡名稱交由系統處理。
+- Clash 每 24 小時檢查本庫的規則清單。已貼入的 YAML 不會隨清單更新，變更 DNS 設定時需同步更新覆寫。Shadowrocket 可在配置內更新規則集。首次使用須能連上 raw.githubusercontent.com，清單未載入時相關流量可能直連。
 - [SHA256SUMS](SHA256SUMS) 供核對兩份配置和六份清單。在同一版本的根目錄執行 `sha256sum -c SHA256SUMS` 即可。
 
 ## 核對紀錄
 
-2026-12-13 · Mihomo v1.19.35。使用本機測試節點，分別測試 `proxies` 和 `proxy-providers`，每種均通過 21 個代理及 16 個直連案例。Shadowrocket 已核對配置結構及規則引用。未在香港實機測試登入、語音通話或影片播放。
+2026-12-13 · Mihomo v1.19.35。使用本機測試節點，分別測試 `proxies` 和 `proxy-providers`，每種均通過 21 個代理及 16 個直連案例。另以本機測試伺服器驗證 DoH3、UDP 無回應時的 TCP DoH，以及憑證名稱不符時拒絕連線。Shadowrocket 已核對配置結構及規則引用。未在香港實機測試登入、語音通話或影片播放。
 
 [OpenAI 地區](https://help.openai.com/en/articles/7947663) · [網絡要求](https://help.openai.com/en/articles/9247338) · [語音 IP 快照來源](https://openai.com/chatgpt-voice.json)（2026-12-11） · [Claude 地區](https://support.claude.com/en/articles/8461763) · [API IP](https://platform.claude.com/docs/en/api/ip-addresses) · [AI Studio](https://ai.google.dev/gemini-api/docs/available-regions) · [Gemini 網頁版](https://support.google.com/gemini/answer/13575153) · [Gemini Notebook](https://support.google.com/gemininotebook/answer/16164461) · [TikTok 域名](https://github.com/v2fly/domain-list-community/blob/master/data/tiktok)
 

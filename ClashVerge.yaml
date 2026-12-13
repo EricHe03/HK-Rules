@@ -1,5 +1,6 @@
 dns:
   enable: true
+  prefer-h3: true
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
   fake-ip-filter-mode: blacklist
@@ -17,11 +18,11 @@ dns:
     - 1.1.1.1
     - 8.8.8.8
   nameserver:
-    - https://cloudflare-dns.com/dns-query
-    - https://dns.google/dns-query
+    - 'https://cloudflare-dns.com/dns-query#name-cert-verify=cloudflare-dns.com'
+    - 'https://dns.google/dns-query#name-cert-verify=dns.google'
   proxy-server-nameserver:
-    - https://cloudflare-dns.com/dns-query
-    - https://dns.google/dns-query
+    - 'https://cloudflare-dns.com/dns-query#name-cert-verify=cloudflare-dns.com'
+    - 'https://dns.google/dns-query#name-cert-verify=dns.google'
   nameserver-policy:
     '+.lan': system
     '+.local': system
